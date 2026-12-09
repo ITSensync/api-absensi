@@ -28,6 +28,8 @@ setupSwagger(app);
 app.use('/api/login', authRoutes);       // Untuk login/registrasi
 app.use('/api/absensi', absensiRoutes); // Untuk data dari scanner
 
+require('./cronJob');
+
 app.listen(port, () => {
   console.log(`Server berjalan di http://localhost:${port}`);
 });

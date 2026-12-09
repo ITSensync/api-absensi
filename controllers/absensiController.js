@@ -119,6 +119,9 @@ exports.terimaDataAbsensi = async (req, res) => {
  *                     type: string
  *                   terakhir_terlihat:
  *                     type: string
+ *                   status:
+ *                     type: string
+ *                     example: "Normal"
  *       500:
  *         description: Terjadi kesalahan saat mengambil data absensi
  */
@@ -172,6 +175,9 @@ exports.getRekapAbsensiHariIni = async (req, res) => {
  *                   terakhir_terlihat:
  *                     type: string
  *                     format: date-time
+ *                   status:
+ *                     type: string
+ *                     example: "Normal"
  *       400:
  *         description: Format tanggal tidak valid
  *       500:
@@ -244,6 +250,9 @@ exports.getRekapAbsensiByTanggal = async (req, res) => {
  *                   terakhir_terlihat:
  *                     type: string
  *                     format: date-time
+ *                   status:
+ *                     type: string
+ *                     example: "Normal"
  *       400:
  *         description: Parameter start atau end tidak valid
  *       500:
@@ -370,6 +379,9 @@ exports.getJumlahPeserta = async (req, res) => {
  *                   terakhir_terlihat:
  *                     type: string
  *                     format: date-time
+ *                   status:
+ *                     type: string
+ *                     example: "Normal"
  *       400:
  *         description: MAC address tidak valid
  *       404:

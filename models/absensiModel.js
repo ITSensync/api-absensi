@@ -50,10 +50,19 @@ exports.updateWaktuKeluarPesertaTidakAktif = async () => {
 };
 
 
+// Hitung status hari ini: < 1 jam = Dinas Luar, selain itu Normal
+exports.updateStatusHariIni = async () => {
+  await db.execute(
+    `UPDATE absensi
+     SET status = IF(TIMESTAMPDIFF(MINUTE, waktu_masuk, COALESCE(waktu_keluar, NOW())) < 60, 'Dinas Luar', 'Normal')
+     WHERE DATE(waktu_masuk) = CURDATE()`
+  );
+};
+
 // Mengambil data absensi hari ini
 exports.getAbsensiHariIni = async () => {
   const [rows] = await db.query(
-    'SELECT mac_address, nama, waktu_masuk, waktu_keluar, terakhir_terlihat FROM absensi WHERE DATE(waktu_masuk) = CURDATE() ORDER BY waktu_masuk ASC'
+    'SELECT mac_address, nama, waktu_masuk, waktu_keluar, terakhir_terlihat, status FROM absensi WHERE DATE(waktu_masuk) = CURDATE() ORDER BY waktu_masuk ASC'
   );
   return rows;
 };
@@ -61,7 +70,7 @@ exports.getAbsensiHariIni = async () => {
 // Mengambil data absensi berdasarkan tanggal tertentu
 exports.getAbsensiByTanggal = async (tanggal) => {
   const [rows] = await db.query(
-    'SELECT mac_address, nama, waktu_masuk, waktu_keluar, terakhir_terlihat FROM absensi WHERE DATE(waktu_masuk) = ?',
+    'SELECT mac_address, nama, waktu_masuk, waktu_keluar, terakhir_terlihat, status FROM absensi WHERE DATE(waktu_masuk) = ?',
     [tanggal]
   );
   return rows;
@@ -93,7 +102,7 @@ exports.getJumlahPesertaByTanggal = async (tanggal) => {
 // Mengambil detail absensi berdasarkan MAC address
 exports.getDetailAbsensiByMac = async (mac_address) => {
   const [rows] = await db.query(
-    `SELECT mac_address, nama, waktu_masuk, waktu_keluar, terakhir_terlihat 
+    `SELECT mac_address, nama, waktu_masuk, waktu_keluar, terakhir_terlihat, status 
      FROM absensi 
      WHERE mac_address = ? 
      ORDER BY waktu_masuk DESC`,
