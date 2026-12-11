@@ -54,7 +54,7 @@ exports.updateWaktuKeluarPesertaTidakAktif = async () => {
 exports.updateStatusHariIni = async () => {
   await db.execute(
     `UPDATE absensi
-     SET status = IF(TIMESTAMPDIFF(MINUTE, waktu_masuk, COALESCE(waktu_keluar, NOW())) < 60, 'Dinas Luar', 'Normal')
+     SET status = IF(TIMESTAMPDIFF(MINUTE, waktu_masuk, COALESCE(terakhir_terlihat, NOW())) < 60, 'Dinas Luar', 'Normal')
      WHERE DATE(waktu_masuk) = CURDATE()`
   );
 };
